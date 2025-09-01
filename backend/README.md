@@ -133,3 +133,68 @@ The following fields are required in the request body:
 - Passwords are hashed before being stored in the database.
 - Ensure the `JWT_SECRET` environment variable is set for token generation.
 - The returned user object does not include the password field.
+---
+
+### 3. `/users/profile`
+
+#### Description
+This endpoint allows authenticated users to retrieve their profile information.
+
+#### Authentication
+- Requires a valid JWT token in the `Authorization` header or as a cookie.
+
+#### Response
+- **Success (200 OK)**: Returns the user's profile information.
+  - **Response Example**:
+  ```json
+  {
+    "_id": "64f6c2...",
+    "fullname": {
+      "firstname": "John",
+      "lastname": "Doe"
+    },
+    "email": "john.doe@example.com"
+  }
+  ```
+
+- **Error (401 Unauthorized)**: If the user is not authenticated or the token is invalid.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Unauthorized"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: User profile retrieved successfully.
+- **401 Unauthorized**: Authentication failed.
+
+---
+
+### 4. `/users/logout`
+
+#### Description
+This endpoint allows authenticated users to log out by invalidating their current JWT token.
+
+#### Authentication
+- Requires a valid JWT token in the `Authorization` header or as a cookie.
+
+#### Response
+- **Success (200 OK)**: Confirms the user has been logged out.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Logged Out"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: User successfully logged out.
+- **401 Unauthorized**: Authentication failed.
+
+---
+
+## Notes
+- Passwords are hashed before being stored in the database.
+- Ensure the `JWT_SECRET` environment variable is set for token generation.
+- The returned user object does not include the password field.
