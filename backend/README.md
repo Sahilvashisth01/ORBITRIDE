@@ -1,11 +1,13 @@
-# User Registration API Documentation
+# User API Documentation
 
-## Endpoint: `/users/register`
+## Endpoints
 
-### Description
+### 1. `/users/register`
+
+#### Description
 This endpoint allows users to register by providing their details. It validates the incoming request data, hashes the password, creates a new user in the database, and generates an authentication token for the user.
 
-### Required Data
+#### Required Data
 The following fields are required in the request body:
 
 - **fullname**: An object containing:
@@ -14,7 +16,7 @@ The following fields are required in the request body:
 - **email**: A string representing the user's email address (required, must be a valid email format).
 - **password**: A string with a minimum length of 6 characters (required).
 
-### Request Example
+#### Request Example
 ```json
 {
   "fullname": {
@@ -26,7 +28,7 @@ The following fields are required in the request body:
 }
 ```
 
-### Response
+#### Response
 - **Success (201 Created)**: Returns a JSON object containing the generated authentication token and user details.
   - **Response Example**:
   ```json
@@ -56,6 +58,78 @@ The following fields are required in the request body:
   }
   ```
 
-### Possible Status Codes
+#### Possible Status Codes
 - **201 Created**: User successfully registered.
 - **400 Bad Request**: Validation errors occurred.
+
+---
+
+### 2. `/users/login`
+
+#### Description
+This endpoint allows users to log in by providing their email and password. It validates the credentials, checks if the user exists, and verifies the password. If successful, it generates an authentication token for the user.
+
+#### Required Data
+The following fields are required in the request body:
+
+- **email**: A string representing the user's email address (required, must be a valid email format).
+- **password**: A string with a minimum length of 6 characters (required).
+
+#### Request Example
+```json
+{
+  "email": "john.doe@example.com",
+  "password": "securepassword"
+}
+```
+
+#### Response
+- **Success (200 OK)**: Returns a JSON object containing the generated authentication token and user details.
+  - **Response Example**:
+  ```json
+  {
+    "token": "your_jwt_token",
+    "user": {
+      "_id": "64f6c2...",
+      "fullname": {
+        "firstname": "John",
+        "lastname": "Doe"
+      },
+      "email": "john.doe@example.com"
+    }
+  }
+  ```
+
+- **Error (400 Bad Request)**: If validation fails, returns a JSON object with an array of error messages.
+  - **Response Example**:
+  ```json
+  {
+    "errors": [
+      {
+        "msg": "Invalid email!",
+        "param": "email",
+        "location": "body"
+      }
+    ]
+  }
+  ```
+
+- **Error (401 Unauthorized)**: If the email or password is incorrect, returns an error message.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Invalid email or password"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: User successfully logged in.
+- **400 Bad Request**: Validation errors occurred.
+- **401 Unauthorized**: Invalid email or password.
+
+---
+
+## Notes
+- Passwords are hashed before being stored in the database.
+- Ensure the `JWT_SECRET` environment variable is set for token generation.
+- The returned user object does not include the password field.
