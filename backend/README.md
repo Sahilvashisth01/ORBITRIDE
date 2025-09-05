@@ -286,7 +286,146 @@ The following fields are required in the request body:
 
 ---
 
+### 2. `/captains/login`
+
+#### Description
+This endpoint allows captains to log in by providing their email and password. It validates the credentials, checks if the captain exists, and verifies the password. If successful, it generates an authentication token for the captain.
+
+#### Required Data
+The following fields are required in the request body:
+
+- **email**: A string representing the captain's email address (required, must be a valid email format).
+- **password**: A string with a minimum length of 6 characters (required).
+
+#### Request Example
+```json
+{
+  "email": "jane.doe@example.com",
+  "password": "securepassword"
+}
+```
+
+#### Response
+- **Success (200 OK)**: Returns a JSON object containing the generated authentication token and captain details.
+  - **Response Example**:
+  ```json
+  {
+    "token": "your_jwt_token",
+    "captain": {
+      "_id": "64f6c2...",
+      "fullname": {
+        "firstname": "Jane",
+        "lastname": "Doe"
+      },
+      "email": "jane.doe@example.com",
+      "vehicle": {
+        "color": "Red",
+        "plate": "ABC123",
+        "capacity": 4,
+        "vehicleType": "car"
+      }
+    }
+  }
+  ```
+
+- **Error (400 Bad Request)**: If validation fails, returns a JSON object with an array of error messages.
+  - **Response Example**:
+  ```json
+  {
+    "errors": [
+      {
+        "msg": "Invalid email!",
+        "param": "email",
+        "location": "body"
+      }
+    ]
+  }
+  ```
+
+- **Error (401 Unauthorized)**: If the email or password is incorrect, returns an error message.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Invalid email or password"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: Captain successfully logged in.
+- **400 Bad Request**: Validation errors occurred.
+- **401 Unauthorized**: Invalid email or password.
+
+---
+
+### 3. `/captains/profile`
+
+#### Description
+This endpoint allows authenticated captains to retrieve their profile information.
+
+#### Authentication
+- Requires a valid JWT token in the `Authorization` header or as a cookie.
+
+#### Response
+- **Success (200 OK)**: Returns the captain's profile information.
+  - **Response Example**:
+  ```json
+  {
+    "captain": {
+      "_id": "64f6c2...",
+      "fullname": {
+        "firstname": "Jane",
+        "lastname": "Doe"
+      },
+      "email": "jane.doe@example.com",
+      "vehicle": {
+        "color": "Red",
+        "plate": "ABC123",
+        "capacity": 4,
+        "vehicleType": "car"
+      }
+    }
+  }
+  ```
+
+- **Error (401 Unauthorized)**: If the captain is not authenticated or the token is invalid.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Unauthorized"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: Captain profile retrieved successfully.
+- **401 Unauthorized**: Authentication failed.
+
+---
+
+### 4. `/captains/logout`
+
+#### Description
+This endpoint allows authenticated captains to log out by invalidating their current JWT token.
+
+#### Authentication
+- Requires a valid JWT token in the `Authorization` header or as a cookie.
+
+#### Response
+- **Success (200 OK)**: Confirms the captain has been logged out.
+  - **Response Example**:
+  ```json
+  {
+    "message": "Logout successfully"
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: Captain successfully logged out.
+- **401 Unauthorized**: Authentication failed.
+
+---
+
 ## Notes
 - Passwords are hashed before being stored in the database.
 - Ensure the `JWT_SECRET` environment variable is set for token generation.
 - The returned captain object does not include the password field.
+
