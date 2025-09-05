@@ -1,4 +1,4 @@
-# User API Documentation
+ # User API Documentation
 
 ## Endpoints
 
@@ -198,3 +198,95 @@ This endpoint allows authenticated users to log out by invalidating their curren
 - Passwords are hashed before being stored in the database.
 - Ensure the `JWT_SECRET` environment variable is set for token generation.
 - The returned user object does not include the password field.
+# Captain API Documentation
+
+## Endpoints
+
+### 1. `/captains/register`
+
+#### Description
+This endpoint allows captains to register by providing their details, including vehicle information. It validates the incoming request data, hashes the password, creates a new captain in the database, and generates an authentication token for the captain.
+
+#### Required Data
+The following fields are required in the request body:
+
+- **fullname**: An object containing:
+  - **firstname**: A string with a minimum length of 3 characters (required).
+  - **lastname**: A string (optional, minimum length of 3 characters).
+- **email**: A string representing the captain's email address (required, must be a valid email format).
+- **password**: A string with a minimum length of 6 characters (required).
+- **vehicle**: An object containing:
+  - **color**: A string representing the vehicle's color (required, minimum length of 3 characters).
+  - **plate**: A string representing the vehicle's plate number (required, minimum length of 3 characters).
+  - **capacity**: An integer representing the vehicle's capacity (required, must be at least 1).
+  - **vehicleType**: A string representing the type of vehicle (required, must be one of `car`, `motorcycle`, or `auto`).
+
+#### Request Example
+```json
+{
+  "fullname": {
+    "firstname": "Jane",
+    "lastname": "Doe"
+  },
+  "email": "jane.doe@example.com",
+  "password": "securepassword",
+  "vehicle": {
+    "color": "Red",
+    "plate": "ABC123",
+    "capacity": 4,
+    "vehicleType": "car"
+  }
+}
+```
+
+#### Response
+- **Success (201 Created)**: Returns a JSON object containing the generated authentication token and captain details.
+  - **Response Example**:
+  ```json
+  {
+    "token": "your_jwt_token",
+    "captain": {
+      "fullname": {
+        "firstname": "Jane",
+        "lastname": "Doe"
+      },
+      "email": "jane.doe@example.com",
+      "vehicle": {
+        "color": "Red",
+        "plate": "ABC123",
+        "capacity": 4,
+        "vehicleType": "car"
+      }
+    }
+  }
+  ```
+
+- **Error (400 Bad Request)**: If validation fails, returns a JSON object with an array of error messages.
+  - **Response Example**:
+  ```json
+  {
+    "errors": [
+      {
+        "msg": "First name must be at least 3 characters",
+        "param": "fullname.firstname",
+        "location": "body"
+      },
+      {
+        "msg": "Invalid email",
+        "param": "email",
+        "location": "body"
+      }
+    ]
+  }
+  ```
+
+#### Possible Status Codes
+- **201 Created**: Captain successfully registered.
+- **400 Bad Request**: Validation errors occurred.
+
+---
+
+## Notes
+- Passwords are hashed before being stored in the database.
+- Ensure the `JWT_SECRET` environment variable is set for token generation.
+- The returned captain object does not include the password field.
