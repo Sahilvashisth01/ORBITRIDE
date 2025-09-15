@@ -1,7 +1,7 @@
 # Frontend Documentation
 
 ## Overview
-This is the frontend for the Uber Clone project, built using **React.js**. It provides separate login and signup flows for **Users** and **Captains**, along with form validation and routing.
+This is the frontend for the Uber Clone project, built using **React.js**. It provides separate login and signup flows for **Users** and **Captains**, along with form validation, routing, and authentication.
 
 ---
 
@@ -20,8 +20,9 @@ This page allows users to create a new account by providing their first name, la
 
 #### Features
 - Form validation for required fields.
-- Clears input fields after successful submission.
-- Redirects to the login page if the user already has an account.
+- Sends a POST request to the backend API to create a new user.
+- Stores the authentication token in `localStorage` after successful signup.
+- Redirects to the `/home` page after successful signup.
 
 ---
 
@@ -36,31 +37,50 @@ This page allows users to log in to their account by providing their email and p
 
 #### Features
 - Form validation for required fields.
-- Clears input fields after successful submission.
-- Provides a link to the signup page for new users.
-- Includes an option to log in as a Captain.
+- Sends a POST request to the backend API to authenticate the user.
+- Stores the authentication token in `localStorage` after successful login.
+- Redirects to the `/home` page after successful login.
+- Displays error messages for invalid credentials.
 
 ---
 
-### 3. Captain Signup (`/captain-signup`)
+### 3. User Logout (`/logout`)
 
 #### Description
-This page allows Captains to create a new account by providing their first name, last name, email, and password.
+This page allows users to log out of their account.
+
+#### Features
+- Sends a GET request to the backend API to invalidate the user's token.
+- Removes the authentication token from `localStorage`.
+- Redirects to the `/login` page after successful logout.
+
+---
+
+### 4. Captain Signup (`/captain-signup`)
+
+#### Description
+This page allows Captains to create a new account by providing their first name, last name, email, password, and vehicle details.
 
 #### Required Fields
 - **First Name**: A string with a minimum length of 3 characters (required).
 - **Last Name**: A string (optional).
 - **Email**: A valid email address (required).
 - **Password**: A string with a minimum length of 6 characters (required).
+- **Vehicle Details**:
+  - **Color**: A string representing the vehicle's color (required).
+  - **Plate**: A string representing the vehicle's plate number (required).
+  - **Capacity**: An integer representing the vehicle's capacity (required).
+  - **Vehicle Type**: A string representing the type of vehicle (e.g., `car`, `motorcycle`, `auto`) (required).
 
 #### Features
 - Form validation for required fields.
-- Clears input fields after successful submission.
-- Redirects to the Captain login page if the Captain already has an account.
+- Sends a POST request to the backend API to create a new Captain.
+- Stores the authentication token in `localStorage` after successful signup.
+- Redirects to the Captain login page after successful signup.
 
 ---
 
-### 4. Captain Login (`/captain-login`)
+### 5. Captain Login (`/captain-login`)
 
 #### Description
 This page allows Captains to log in to their account by providing their email and password.
@@ -71,9 +91,47 @@ This page allows Captains to log in to their account by providing their email an
 
 #### Features
 - Form validation for required fields.
-- Clears input fields after successful submission.
-- Provides a link to the Captain signup page for new Captains.
-- Includes an option to log in as a User.
+- Sends a POST request to the backend API to authenticate the Captain.
+- Stores the authentication token in `localStorage` after successful login.
+- Redirects to the Captain's dashboard after successful login.
+
+---
+
+### 6. Captain Logout (`/captain-logout`)
+
+#### Description
+This page allows Captains to log out of their account.
+
+#### Features
+- Sends a GET request to the backend API to invalidate the Captain's token.
+- Removes the authentication token from `localStorage`.
+- Redirects to the `/captain-login` page after successful logout.
+
+---
+
+### 7. User Protection Wrapper
+
+#### Description
+This is a higher-order component (HOC) that protects routes by ensuring the user is authenticated.
+
+#### Features
+- Checks for the presence of a valid authentication token in `localStorage`.
+- Sends a GET request to the backend API to validate the token and fetch the user's profile.
+- Redirects to the `/login` page if the token is invalid or missing.
+- Displays a loading state while the authentication check is in progress.
+
+---
+
+### 8. Captain Protection Wrapper
+
+#### Description
+This is a higher-order component (HOC) that protects routes by ensuring the Captain is authenticated.
+
+#### Features
+- Checks for the presence of a valid authentication token in `localStorage`.
+- Sends a GET request to the backend API to validate the token and fetch the Captain's profile.
+- Redirects to the `/captain-login` page if the token is invalid or missing.
+- Displays a loading state while the authentication check is in progress.
 
 ---
 
@@ -93,36 +151,42 @@ This page allows Captains to log in to their account by providing their email an
    - A utility-first CSS framework used for styling the application.
    - Provides responsive design utilities and modern styling features.
 
-4. **State Management**:
-   - React's `useState` hook is used for managing local state in components (e.g., form inputs).
+4. **Axios**:
+   - Used for making HTTP requests to the backend API.
+   - Simplifies API integration with features like request/response interceptors.
 
-5. **Form Handling**:
-   - Form submission is handled using `onSubmit` events in React.
-   - Basic validation is implemented to ensure required fields are filled.
+5. **State Management**:
+   - React's `useState` and `useContext` hooks are used for managing local and global state in components.
 
-6. **API Integration**:
-   - The app is designed to interact with backend APIs for login and signup functionality.
-   - `fetch` or `axios` can be used for making HTTP requests (not implemented in the current code).
+6. **Authentication**:
+   - Tokens are stored in `localStorage` for session management.
+   - Protected routes are implemented using higher-order components (HOCs) to ensure only authenticated users or Captains can access certain pages.
 
 ---
 
 ## How It Works
 
 1. **Signup Flow**:
-   - The user or captain fills out the signup form.
+   - The user or Captain fills out the signup form.
    - On form submission, the data is validated and sent to the backend API.
-   - If successful, the user or captain is redirected to the login page.
+   - If successful, the user or Captain is redirected to the login page.
 
 2. **Login Flow**:
-   - The user or captain fills out the login form.
+   - The user or Captain fills out the login form.
    - On form submission, the credentials are validated against the backend API.
-   - If successful, the user or captain is authenticated, and a token is stored (e.g., in cookies or local storage).
+   - If successful, the user or Captain is authenticated, and a token is stored in `localStorage`.
 
-3. **Routing**:
-   - React Router is used to navigate between pages without reloading the app.
-   - Routes are defined in the `App.jsx` file.
+3. **Logout Flow**:
+   - The user or Captain clicks the logout button.
+   - A request is sent to the backend API to invalidate the token.
+   - The token is removed from `localStorage`, and the user or Captain is redirected to the login page.
 
-4. **Styling**:
+4. **Protected Routes**:
+   - Routes are wrapped with the `UserProtectionWrapper` or `CaptainProtectionWrapper` component.
+   - The wrapper checks for a valid token and fetches the profile from the backend.
+   - If the token is invalid or missing, the user or Captain is redirected to the login page.
+
+5. **Styling**:
    - Tailwind CSS is used for styling components.
    - Utility classes are added directly to JSX elements for a clean and responsive design.
 
@@ -133,6 +197,4 @@ This page allows Captains to log in to their account by providing their email an
 - Pages are styled using Tailwind CSS for a responsive and modern design.
 - Navigation between pages is handled using `react-router-dom`.
 - The app includes separate login and signup flows for Users and Captains.
-
----
-
+- Protected routes ensure only authenticated users or Captains can access certain pages.

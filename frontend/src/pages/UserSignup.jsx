@@ -1,19 +1,29 @@
-
 import React, { useState, useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import axios from 'axios'
+import { UserDataContext } from '../context/UserContext'
 
 
-    const UserSignup = () => {
+
+const UserSignup = () => {
   const [ email, setEmail ] = useState('')
   const [ password, setPassword ] = useState('')
   const [ firstName, setFirstName ] = useState('')
   const [ lastName, setLastName ] = useState('')
   const [ userData, setUserData ] = useState({})
 
+  const navigate = useNavigate()
 
-const submitHandler = async (e) => {
+
+
+  const { user, setUser } = useContext(UserDataContext)
+
+
+
+
+  const submitHandler = async (e) => {
     e.preventDefault()
-     const newUser= {
+    const newUser = {
       fullname: {
         firstname: firstName,
         lastname: lastName
@@ -21,7 +31,16 @@ const submitHandler = async (e) => {
       email: email,
       password: password
     }
-    
+
+    const response = await axios.post(`${import.meta.env.VITE_BASE_URL}/users/register`, newUser)
+
+    if (response.status === 201) {
+      const data = response.data
+      setUser(data.user)
+      localStorage.setItem('token', data.token)
+      navigate('/home')
+    }
+
 
     setEmail('')
     setFirstName('')
@@ -29,9 +48,7 @@ const submitHandler = async (e) => {
     setPassword('')
 
   }
-
-
-   return (
+  return (
     <div>
       <div className='p-7 h-screen flex flex-col justify-between'>
         <div>
