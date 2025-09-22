@@ -1,137 +1,114 @@
-# Frontend Documentation
+# Uber Clone Frontend Documentation
 
 ## Overview
-This is the frontend for the Uber Clone project, built using **React.js**. It provides separate login and signup flows for **Users** and **Captains**, along with form validation, routing, and authentication.
+This is the frontend for the Uber Clone project, built using **React.js**. It provides a seamless user experience for booking rides, including features like location search, vehicle selection, ride confirmation, and driver assignment. The app uses **GSAP** for animations, **Tailwind CSS** for styling, and **React Context API** for state management.
 
 ---
 
-## Pages
+## Pages and Components
 
-### 1. User Signup (`/signup`)
+### 1. **Home Page (`/home`)**
 
 #### Description
-This page allows users to create a new account by providing their first name, last name, email, and password.
-
-#### Required Fields
-- **First Name**: A string with a minimum length of 3 characters (required).
-- **Last Name**: A string (optional).
-- **Email**: A valid email address (required).
-- **Password**: A string with a minimum length of 6 characters (required).
+The Home page is the central hub for users to book rides. It includes multiple interactive panels for location search, vehicle selection, ride confirmation, and driver assignment.
 
 #### Features
-- Form validation for required fields.
-- Sends a POST request to the backend API to create a new user.
-- Stores the authentication token in `localStorage` after successful signup.
-- Redirects to the `/home` page after successful signup.
+- **Location Search Panel**: Allows users to select pickup and destination locations.
+- **Vehicle Panel**: Displays available vehicle options for the ride.
+- **Confirm Ride Panel**: Allows users to confirm their ride details.
+- **Looking for Driver Panel**: Displays a loading screen while searching for a driver.
+- **Waiting for Driver Panel**: Displays the status of the assigned driver.
+
+#### State Management
+The following states are used to manage the flow between panels:
+- `pickup`: Stores the pickup location entered by the user.
+- `destination`: Stores the destination location entered by the user.
+- `panelOpen`: Controls the visibility of the location search panel.
+- `vehiclePanel`: Controls the visibility of the vehicle selection panel.
+- `confirmRidePanel`: Controls the visibility of the ride confirmation panel.
+- `vehicleFound`: Controls the visibility of the "Looking for Driver" panel.
+- `waitingForDriver`: Controls the visibility of the "Waiting for Driver" panel.
+
+#### Props Flow
+- **LocationSearchPanel**:
+  - `setPanelOpen`: Toggles the location search panel.
+  - `setVehiclePanel`: Toggles the vehicle selection panel.
+- **VehiclePanel**:
+  - `setConfirmRidePanel`: Toggles the ride confirmation panel.
+  - `setVehiclePanel`: Toggles the vehicle selection panel.
+- **ConfirmRide**:
+  - `setConfirmRidePanel`: Toggles the ride confirmation panel.
+  - `setVehicleFound`: Toggles the "Looking for Driver" panel.
+- **LookingForDriver**:
+  - `setVehicleFound`: Toggles the "Looking for Driver" panel.
+- **WaitingForDriver**:
+  - `setWaitingForDriver`: Toggles the "Waiting for Driver" panel.
 
 ---
 
-### 2. User Login (`/login`)
+### 2. **LocationSearchPanel Component**
 
 #### Description
-This page allows users to log in to their account by providing their email and password.
+This panel allows users to select their pickup and destination locations. It displays a list of sample locations for demonstration purposes.
 
-#### Required Fields
-- **Email**: A valid email address (required).
-- **Password**: A string with a minimum length of 6 characters (required).
+#### Props
+- `setPanelOpen`: Closes the location search panel.
+- `setVehiclePanel`: Opens the vehicle selection panel.
 
-#### Features
-- Form validation for required fields.
-- Sends a POST request to the backend API to authenticate the user.
-- Stores the authentication token in `localStorage` after successful login.
-- Redirects to the `/home` page after successful login.
-- Displays error messages for invalid credentials.
+#### Data Flow
+- The `location` array contains sample location data.
+- When a location is selected, the `setVehiclePanel` function is triggered to open the vehicle selection panel.
 
 ---
 
-### 3. User Logout (`/logout`)
+### 3. **VehiclePanel Component**
 
 #### Description
-This page allows users to log out of their account.
+This panel displays a list of available vehicles for the ride. Each vehicle option includes details like type, capacity, estimated arrival time, and price.
 
-#### Features
-- Sends a GET request to the backend API to invalidate the user's token.
-- Removes the authentication token from `localStorage`.
-- Redirects to the `/login` page after successful logout.
+#### Props
+- `setConfirmRidePanel`: Opens the ride confirmation panel.
+- `setVehiclePanel`: Closes the vehicle selection panel.
+
+#### Data Flow
+- When a vehicle is selected, the `setConfirmRidePanel` function is triggered to open the ride confirmation panel.
 
 ---
 
-### 4. Captain Signup (`/captain-signup`)
+### 4. **ConfirmRide Component**
 
 #### Description
-This page allows Captains to create a new account by providing their first name, last name, email, password, and vehicle details.
+This panel allows users to review and confirm their ride details, including pickup and destination locations, fare, and payment method.
 
-#### Required Fields
-- **First Name**: A string with a minimum length of 3 characters (required).
-- **Last Name**: A string (optional).
-- **Email**: A valid email address (required).
-- **Password**: A string with a minimum length of 6 characters (required).
-- **Vehicle Details**:
-  - **Color**: A string representing the vehicle's color (required).
-  - **Plate**: A string representing the vehicle's plate number (required).
-  - **Capacity**: An integer representing the vehicle's capacity (required).
-  - **Vehicle Type**: A string representing the type of vehicle (e.g., `car`, `motorcycle`, `auto`) (required).
+#### Props
+- `setConfirmRidePanel`: Closes the ride confirmation panel.
+- `setVehicleFound`: Opens the "Looking for Driver" panel.
 
-#### Features
-- Form validation for required fields.
-- Sends a POST request to the backend API to create a new Captain.
-- Stores the authentication token in `localStorage` after successful signup.
-- Redirects to the Captain login page after successful signup.
+#### Data Flow
+- When the "Confirm" button is clicked, the `setVehicleFound` function is triggered to simulate the process of finding a driver.
 
 ---
 
-### 5. Captain Login (`/captain-login`)
+### 5. **LookingForDriver Component**
 
 #### Description
-This page allows Captains to log in to their account by providing their email and password.
+This panel displays a loading screen while the app searches for a driver.
 
-#### Required Fields
-- **Email**: A valid email address (required).
-- **Password**: A string with a minimum length of 6 characters (required).
+#### Props
+- `setVehicleFound`: Closes the "Looking for Driver" panel.
 
-#### Features
-- Form validation for required fields.
-- Sends a POST request to the backend API to authenticate the Captain.
-- Stores the authentication token in `localStorage` after successful login.
-- Redirects to the Captain's dashboard after successful login.
+#### Data Flow
+- This component simulates the process of finding a driver. Once a driver is found, the app transitions to the "Waiting for Driver" panel.
 
 ---
 
-### 6. Captain Logout (`/captain-logout`)
+### 6. **WaitingForDriver Component**
 
 #### Description
-This page allows Captains to log out of their account.
+This panel displays the status of the assigned driver, including their location and estimated arrival time.
 
-#### Features
-- Sends a GET request to the backend API to invalidate the Captain's token.
-- Removes the authentication token from `localStorage`.
-- Redirects to the `/captain-login` page after successful logout.
-
----
-
-### 7. User Protection Wrapper
-
-#### Description
-This is a higher-order component (HOC) that protects routes by ensuring the user is authenticated.
-
-#### Features
-- Checks for the presence of a valid authentication token in `localStorage`.
-- Sends a GET request to the backend API to validate the token and fetch the user's profile.
-- Redirects to the `/login` page if the token is invalid or missing.
-- Displays a loading state while the authentication check is in progress.
-
----
-
-### 8. Captain Protection Wrapper
-
-#### Description
-This is a higher-order component (HOC) that protects routes by ensuring the Captain is authenticated.
-
-#### Features
-- Checks for the presence of a valid authentication token in `localStorage`.
-- Sends a GET request to the backend API to validate the token and fetch the Captain's profile.
-- Redirects to the `/captain-login` page if the token is invalid or missing.
-- Displays a loading state while the authentication check is in progress.
+#### Props
+- `setWaitingForDriver`: Closes the "Waiting for Driver" panel.
 
 ---
 
@@ -143,58 +120,50 @@ This is a higher-order component (HOC) that protects routes by ensuring the Capt
    - Used for building the user interface.
    - Provides a component-based architecture for better code reusability and maintainability.
 
-2. **React Router (`react-router-dom`)**:
-   - Handles client-side routing for navigating between pages (e.g., `/login`, `/signup`).
-   - Provides components like `<Routes>` and `<Route>` for defining routes.
+2. **GSAP (GreenSock Animation Platform)**:
+   - Used for creating smooth animations between panels.
+   - The `useGSAP` hook is used to trigger animations based on state changes.
 
 3. **Tailwind CSS**:
    - A utility-first CSS framework used for styling the application.
    - Provides responsive design utilities and modern styling features.
 
-4. **Axios**:
-   - Used for making HTTP requests to the backend API.
-   - Simplifies API integration with features like request/response interceptors.
+4. **Remix Icon**:
+   - A library of open-source icons used for UI elements like buttons and indicators.
 
-5. **State Management**:
-   - React's `useState` and `useContext` hooks are used for managing local and global state in components.
-
-6. **Authentication**:
-   - Tokens are stored in `localStorage` for session management.
-   - Protected routes are implemented using higher-order components (HOCs) to ensure only authenticated users or Captains can access certain pages.
+5. **React Context API**:
+   - Used for managing global state (e.g., user data, authentication tokens).
 
 ---
 
+
+
+
 ## How It Works
 
-1. **Signup Flow**:
-   - The user or Captain fills out the signup form.
-   - On form submission, the data is validated and sent to the backend API.
-   - If successful, the user or Captain is redirected to the login page.
+1. **Location Search**:
+   - The user enters their pickup and destination locations.
+   - The `LocationSearchPanel` displays a list of suggested locations.
 
-2. **Login Flow**:
-   - The user or Captain fills out the login form.
-   - On form submission, the credentials are validated against the backend API.
-   - If successful, the user or Captain is authenticated, and a token is stored in `localStorage`.
+2. **Vehicle Selection**:
+   - The `VehiclePanel` displays a list of available vehicles.
+   - The user selects a vehicle to proceed to the ride confirmation step.
 
-3. **Logout Flow**:
-   - The user or Captain clicks the logout button.
-   - A request is sent to the backend API to invalidate the token.
-   - The token is removed from `localStorage`, and the user or Captain is redirected to the login page.
+3. **Ride Confirmation**:
+   - The `ConfirmRide` panel displays the ride details, including fare and payment method.
+   - The user confirms the ride to initiate the driver assignment process.
 
-4. **Protected Routes**:
-   - Routes are wrapped with the `UserProtectionWrapper` or `CaptainProtectionWrapper` component.
-   - The wrapper checks for a valid token and fetches the profile from the backend.
-   - If the token is invalid or missing, the user or Captain is redirected to the login page.
+4. **Driver Assignment**:
+   - The `LookingForDriver` panel simulates the process of finding a driver.
+   - Once a driver is found, the app transitions to the `WaitingForDriver` panel.
 
-5. **Styling**:
-   - Tailwind CSS is used for styling components.
-   - Utility classes are added directly to JSX elements for a clean and responsive design.
+5. **Waiting for Driver**:
+   - The `WaitingForDriver` panel displays the status of the assigned driver.
 
 ---
 
 ## Notes
-- All forms include basic validation for required fields.
-- Pages are styled using Tailwind CSS for a responsive and modern design.
-- Navigation between pages is handled using `react-router-dom`.
-- The app includes separate login and signup flows for Users and Captains.
-- Protected routes ensure only authenticated users or Captains can access certain pages.
+- The app uses **GSAP** for smooth animations between panels.
+- **Tailwind CSS** is used for responsive and modern styling.
+- The `useState` and `useRef` hooks are used extensively for managing state and DOM references.
+- The app is designed to be modular, with each panel implemented as a separate component.
