@@ -112,31 +112,6 @@ This panel displays the status of the assigned driver, including their location 
 
 ---
 
-## Technical Details
-
-### Libraries and Tools Used
-
-1. **React.js**:
-   - Used for building the user interface.
-   - Provides a component-based architecture for better code reusability and maintainability.
-
-2. **GSAP (GreenSock Animation Platform)**:
-   - Used for creating smooth animations between panels.
-   - The `useGSAP` hook is used to trigger animations based on state changes.
-
-3. **Tailwind CSS**:
-   - A utility-first CSS framework used for styling the application.
-   - Provides responsive design utilities and modern styling features.
-
-4. **Remix Icon**:
-   - A library of open-source icons used for UI elements like buttons and indicators.
-
-5. **React Context API**:
-   - Used for managing global state (e.g., user data, authentication tokens).
-
----
-
-
 
 
 ## How It Works
@@ -164,6 +139,139 @@ This panel displays the status of the assigned driver, including their location 
 
 ## Notes
 - The app uses **GSAP** for smooth animations between panels.
+- **Tailwind CSS** is used for responsive and modern styling.
+- The `useState` and `useRef` hooks are used extensively for managing state and DOM references.
+- The app is designed to be modular, with each panel implemented as a separate component.
+# Uber Clone Frontend Documentation
+
+## Overview
+This is the frontend for the Uber Clone project, built using **React.js**. It provides a seamless user experience for booking rides, including features like location search, vehicle selection, ride confirmation, and driver assignment. The app uses **GSAP** for animations, **Tailwind CSS** for styling, and **React Context API** for state management.
+
+---
+
+## Pages and Components
+
+
+
+### 2. **Captain Panel**
+
+#### Description
+The Captain Panel is designed for drivers (captains) to manage their rides. It includes features like viewing ride requests, confirming rides, navigating to the pickup location, and completing rides.
+
+---
+
+### Panels and Workflow
+
+#### 1. **Captain Home Panel (`/captain-home`)**
+
+##### Description
+The Captain Home Panel is the main dashboard for captains. It displays the captain's details, earnings, and online hours. It also includes popups for new ride requests and ride confirmations.
+
+##### Features
+- **Captain Details**: Displays the captain's name, profile picture, earnings, and online hours.
+- **Ride Request Popup**: Displays a new ride request with details like pickup location, destination, distance, and fare.
+- **Ride Confirmation Popup**: Allows the captain to confirm the ride and start the trip.
+
+##### State Management
+- `ridePopupPanel`: Controls the visibility of the ride request popup.
+- `ConfirmRidePopupPanel`: Controls the visibility of the ride confirmation popup.
+
+
+- **RidePopUp**:
+  - `setRidePopupPanel`: Toggles the ride request popup.
+  - `setConfirmRidePopupPanel`: Toggles the ride confirmation popup.
+- **ConfirmRidePopup**:
+  - `setConfirmRidePopupPanel`: Toggles the ride confirmation popup.
+  - `setRidePopupPanel`: Toggles the ride request popup.
+
+##### Workflow
+1. The captain logs in and lands on the Captain Home Panel.
+2. A new ride request appears in the **Ride Request Popup**.
+3. The captain can either:
+   - **Ignore** the request, which closes the popup.
+   - **Accept** the request, which opens the **Ride Confirmation Popup**.
+4. In the **Ride Confirmation Popup**, the captain can:
+   - Enter the OTP to confirm the ride and start the trip.
+   - Cancel the ride, which closes all popups.
+
+---
+
+#### 2. **Captain Riding Panel (`/captain-riding`)**
+
+##### Description
+The Captain Riding Panel is displayed when the captain is en route to the destination. It shows the distance to the destination and allows the captain to complete the ride.
+
+##### Features
+- **Distance to Destination**: Displays the remaining distance to the destination.
+- **Complete Ride Button**: Allows the captain to complete the ride.
+- **Finish Ride Popup**: Displays the ride summary and a button to finish the ride.
+
+##### State Management
+- `finishRidePanel`: Controls the visibility of the finish ride popup.
+
+
+- **FinishRide**:
+  - `setFinishRidePanel`: Toggles the finish ride popup.
+
+##### Workflow
+1. The captain starts the ride and lands on the Captain Riding Panel.
+2. The panel displays the distance to the destination.
+3. The captain clicks the **Complete Ride** button, which opens the **Finish Ride Popup**.
+4. In the **Finish Ride Popup**, the captain can:
+   - Review the ride summary.
+   - Click the **Finish Ride** button to complete the ride and return to the Captain Home Panel.
+
+---
+
+#### 3. **Finish Ride Popup**
+
+##### Description
+The Finish Ride Popup is displayed at the end of a ride. It shows the ride summary and allows the captain to finish the ride.
+
+##### Features
+- **Ride Summary**: Displays details like pickup location, destination, distance, and fare.
+- **Finish Ride Button**: Completes the ride and redirects the captain to the Captain Home Panel.
+
+##### Props Flow
+- `setFinishRidePanel`: Toggles the finish ride popup.
+
+##### Workflow
+1. The captain reviews the ride summary.
+2. The captain clicks the **Finish Ride** button to complete the ride.
+3. The app redirects the captain to the Captain Home Panel.
+
+---
+---
+
+## Technical Details
+
+### Libraries and Tools Used
+
+1. **React.js**:
+   - Used for building the user interface.
+   - Provides a component-based architecture for better code reusability and maintainability.
+
+2. **GSAP (GreenSock Animation Platform)**:
+   - Used for creating smooth animations between panels.
+   - The `useGSAP` hook is used to trigger animations based on state changes.
+
+3. **Tailwind CSS**:
+   - A utility-first CSS framework used for styling the application.
+   - Provides responsive design utilities and modern styling features.
+
+4. **Remix Icon**:
+   - A library of open-source icons used for UI elements like buttons and indicators.
+
+5. **React Context API**:
+   - Used for managing global state (e.g., user data, authentication tokens).
+
+---
+
+
+
+
+## Notes
+- The Captain Panel uses **GSAP** for smooth animations between popups.
 - **Tailwind CSS** is used for responsive and modern styling.
 - The `useState` and `useRef` hooks are used extensively for managing state and DOM references.
 - The app is designed to be modular, with each panel implemented as a separate component.
