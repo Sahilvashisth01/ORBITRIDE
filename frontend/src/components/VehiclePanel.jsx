@@ -1,5 +1,6 @@
 import React from 'react'
 
+
 const VehiclePanel = (props) => {
   return (
     <div>
@@ -11,6 +12,7 @@ const VehiclePanel = (props) => {
 
         <div onClick={()=>{
             props.setConfirmRidePanel(true)
+            props.selectVehicle('car')
         }} className="flex w-full border-2 active:border-black mb-2 rounded-xl p-3  items-center justify-between">
           <img
             className="h-14"
@@ -28,10 +30,12 @@ const VehiclePanel = (props) => {
               Afforadable,compact rides
             </p>
           </div>
-          <h2 className="text-lg font-semibold">₹193.20</h2>
+          <h2 className="text-lg font-semibold">₹{props.fare?.car || "-"}</h2>
         </div>
         <div onClick={()=>{
             props.setConfirmRidePanel(true)
+            props.selectVehicle('motorcycle')
+           
         }} className="flex w-full border-2 active:border-black mb-2 rounded-xl p-3  items-center justify-between"> 
           <img
             className="h-11"
@@ -49,10 +53,11 @@ const VehiclePanel = (props) => {
               Afforadable,motorcycle rides
             </p>
           </div>
-          <h2 className="text-lg font-semibold">₹63.17</h2>
+          <h2 className="text-lg font-semibold">₹{props.fare?.motorcycle || "-"}</h2>
         </div>
         <div onClick={()=>{
             props.setConfirmRidePanel(true)
+           props.selectVehicle('auto')
         }} className="flex w-full border-2 active:border-black mb-2 rounded-xl p-3  items-center justify-between">
           <img
             className="h-12"
@@ -70,7 +75,7 @@ const VehiclePanel = (props) => {
               Afforadable,Auto rides
             </p>
           </div>
-          <h2 className="text-lg font-semibold">₹118.21</h2>
+          <h2 className="text-lg font-semibold">₹{props.fare?.auto || "-"  }</h2>
         </div>
     </div>
   )

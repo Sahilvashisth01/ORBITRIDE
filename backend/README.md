@@ -192,6 +192,62 @@ This endpoint allows authenticated users to log out by invalidating their curren
 - **200 OK**: User successfully logged out.
 - **401 Unauthorized**: Authentication failed.
 
+
+
+
+### 5. `/get-fare`
+
+#### Description
+This endpoint calculates the estimated fare for a ride based on the provided pickup and destination locations.
+
+#### Required Data
+The following fields are required in the request body:
+- **pickup**: A string representing the pickup location (required).
+- **destination**: A string representing the destination location (required).
+
+#### Request Example
+```json
+{
+  "pickup": "Sector 60, Noida",
+  "destination": "Pari Chowk, Greater Noida"
+}
+```
+
+#### Response
+- **Success (200 OK)**: Returns the estimated fare for the ride.
+  - **Response Example**:
+  ```json
+  {
+    "fare": 193.20,
+    "currency": "INR"
+  }
+  ```
+
+- **Error (400 Bad Request)**: If the required fields are missing or invalid.
+  - **Response Example**:
+  ```json
+  {
+    "errors": [
+      {
+        "msg": "Pickup location is required",
+        "param": "pickup",
+        "location": "body"
+      },
+      {
+        "msg": "Destination location is required",
+        "param": "destination",
+        "location": "body"
+      }
+    ]
+  }
+  ```
+
+#### Possible Status Codes
+- **200 OK**: Fare calculated successfully.
+- **400 Bad Request**: Validation errors occurred.
+- **500 Internal Server Error**: An unexpected error occurred on the server.
+
+---
 ---
 
 ## Notes

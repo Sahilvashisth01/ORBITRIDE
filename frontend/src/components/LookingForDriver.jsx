@@ -2,9 +2,10 @@ import React from "react";
 
 const LookingForDriver = (props) => {
   return (
-    <div>
+    <div className="relative">
       <h5
-        className="p-1 text-center w-[93%] absolute top-0 "
+        className="absolute top-4 left-4 text-3xl text-gray-200 cursor-pointer z-20"
+        
         onClick={() => {
           props.setVehicleFound(false);
         }}
@@ -22,21 +23,21 @@ const LookingForDriver = (props) => {
           <div className="flex items-center gap-5 p-3 border-b-1">
             <i className=" text-lg ri-map-pin-2-fill"></i>
             <div>
-              <h3 className="text-lg font-medium">562/11-A</h3>
-              <p className="text-sm -mt-1 text-gray-600 ">Delhi</p>
+
+              <h5 >{props.pickup}</h5>
             </div>
           </div>
           <div className="flex items-center gap-5 p-3 border-b-1">
             <i className="ri-map-pin-line"></i>
             <div>
-              <h3 className="text-lg font-medium">562/11-A</h3>
-              <p className="text-sm -mt-1 text-gray-600 ">Sector 60,Noida</p>
+              <h5>{props.destination}</h5>
+              
             </div>
           </div>
           <div className="flex items-center gap-5 p-3 ">
             <i className="ri-cash-fill"></i>
             <div>
-              <h3 className="text-lg font-medium">₹193.20</h3>
+              <h3 className="text-lg font-medium">₹{props.fare?.[props.vehicleType] ?? "N/A"}</h3>
               <p className="text-sm -mt-1 text-gray-600 ">Cash Cash</p>
             </div>
           </div>
