@@ -1,4 +1,4 @@
-# Uber Clone Frontend Documentation
+#  Frontend Documentation
 
 ## Overview
 This is the frontend for the Uber Clone project, built using **React.js**. It provides a seamless user experience for booking rides, including features like location search, vehicle selection, ride confirmation, and driver assignment. The app uses **GSAP** for animations, **Tailwind CSS** for styling, and **React Context API** for state management.
